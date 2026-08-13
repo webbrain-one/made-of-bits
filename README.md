@@ -1,3 +1,5 @@
+
+
 # Made of Bits
 
 This library is the product of my explorations into [succinct data structures](https://en.wikipedia.org/wiki/Succinct_data_structure) for data visualization. It implements bit vectors with [rank and select operations](https://en.wikipedia.org/wiki/Succinct_data_structure#Succinct_indexable_dictionaries), a [wavelet matrix](https://users.dcc.uchile.cl/~gnavarro/ps/spire12.4.pdf) which generalizes rank/select to larger alphabets, and several other curiosities.
@@ -58,6 +60,12 @@ To turn a MultiBitVec into a BitVec, see [BitVecOf](src/bitvec/mod.rs).
 This package provides experimental WebAssembly bindings to its bit vectors and the wavelet matrix, implemented in `js.rs`. The bindings use another package I wrote, [to_js](https://github.com/iopsystems/to_js), which implements basic Rust–JS bindings in around 750 lines of Rust.
 
 These bindings are gated behind the `js` Cargo feature (off by default) and currently require a local path dependency for `to_js`, so the default build configuration in `Cargo.toml` omits them. Re-enabling involves restoring the `to_js` dependency line and adding `js = ["dep:to_js"]` to the feature table.
+
+Building the WebAssembly binary requires using `cargo rustc` instead of `cargo build` to bypass LTO limitations and set the correct target:
+
+```sh
+RUSTFLAGS='-C target-feature=+simd128' cargo rustc --crate-type cdylib --profile release-debug --target wasm32-unknown-unknown
+```
 
 ## Testing
 
